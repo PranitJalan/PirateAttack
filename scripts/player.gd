@@ -1,0 +1,26 @@
+extends CharacterBody2D
+
+@export var friction := 200
+@export var acceleration := 100
+@export var gravity := 300
+@export var jump_strength := 200
+@export var max_speed := 600
+
+var direction := 1
+var jump := false
+
+func _physics_process(delta: float) -> void:
+	get_input()
+	set_movement()
+	move_and_slide()
+
+
+func get_input():
+	direction = Input.get_axis("left", "right")
+	if Input.is_action_just_pressed("jump"):
+		jump = true
+
+func set_movement():
+	#velocity.x = move_toward(velocity.x, max_speed*direction, acceleration)
+	velocity.x = 600
+	velocity.y += gravity
