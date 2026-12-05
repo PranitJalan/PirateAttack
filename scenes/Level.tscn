@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://cb6qc6jcnv4ey" path="res://assets/Treasure Hunters/Palm Tree Island/Sprites/Terrain/Terrain (32x32).png" id="1_uhqny"]
 [ext_resource type="PackedScene" uid="uid://b3e5o6gdvijtc" path="res://scenes/player.tscn" id="2_k5jlv"]
+[ext_resource type="Texture2D" uid="uid://chejindscu3o5" path="res://assets/Treasure Hunters/Palm Tree Island/Sprites/Front Palm Trees/Front Palm Bottom and Grass (32x32).png" id="2_kl8ac"]
+[ext_resource type="PackedScene" uid="uid://sgrx3rukoila" path="res://scenes/plan tree.tscn" id="3_qifjx"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_t7iv1"]
 texture = ExtResource("1_uhqny")
@@ -204,11 +206,56 @@ texture = ExtResource("1_uhqny")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_t7iv1")
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dke22"]
+texture = ExtResource("2_kl8ac")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+5:5/0 = 0
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_4qegb"]
+scenes/1/scene = ExtResource("3_qifjx")
+
+[sub_resource type="TileSet" id="TileSet_afmmk"]
+sources/0 = SubResource("TileSetAtlasSource_dke22")
+sources/13 = SubResource("TileSetScenesCollectionSource_4qegb")
+
 [node name="Node2D" type="Node2D" unique_id=1962237959]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=643564449]
 tile_map_data = PackedByteArray("AAAAAAAAAAACAAAAAAABAAAAAAACAAAAAAACAAAAAAACAAAAAAADAAAAAAACAAAAAAAEAAAAAAACAAAAAAAFAAAAAAACAAAAAAAGAAAAAAACAAAAAAAHAAAAAAACAAAAAAAIAAAAAAACAAAAAAAJAAAAAAACAAAAAAAKAAAAAAACAAAAAAALAAAAAAACAAAAAAAMAAAAAAACAAAAAAANAAAAAAACAAAAAAAOAAAAAAACAAAAAAAPAAAAAAACAAAAAAAQAAAAAAACAAAAAAARAAAAAAACAAAAAAASAAAAAAACAAAAAAATAAAAAAACAAAAAAAUAAAAAAACAAAAAAAVAAAAAAACAAAAAAAWAAAAAAACAAAAAAAXAAAAAAACAAAAAAAYAAAAAAACAAAAAAAZAAAAAAACAAAAAAAaAAAAAAACAAAAAAAbAAAAAAACAAAAAAAcAAAAAAACAAAAAAAdAAAAAAACAAAAAAAeAAAAAAACAAAAAAAfAAAAAAACAAAAAAAgAAAAAAACAAAAAAA=")
 tile_set = SubResource("TileSet_qr5sa")
+
+[node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=688049193]
+position = Vector2(0, 257)
+tile_map_data = PackedByteArray("AAAFAO//AAABAAAAAAAEAO//AAAAAAAAAAAEAO7/DQAAAAAAAQA=")
+tile_set = SubResource("TileSet_afmmk")
 
 [node name="CharacterBody2D" parent="." unique_id=1586890247 instance=ExtResource("2_k5jlv")]
 position = Vector2(180, -339)

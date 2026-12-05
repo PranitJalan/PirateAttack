@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://sgrx3rukoila"]
+
+[ext_resource type="Texture2D" uid="uid://cii3tgf3wk481" path="res://assets/Treasure Hunters/Palm Tree Island/Sprites/Front Palm Trees/Front Palm Tree Top 01.png" id="1_2tbdh"]
+[ext_resource type="Texture2D" uid="uid://ct3rpclek2jpa" path="res://assets/Treasure Hunters/Palm Tree Island/Sprites/Front Palm Trees/Front Palm Tree Top 02.png" id="2_nws0m"]
+[ext_resource type="Texture2D" uid="uid://cbet1pk6k8gfa" path="res://assets/Treasure Hunters/Palm Tree Island/Sprites/Front Palm Trees/Front Palm Tree Top 03.png" id="3_50cxo"]
+[ext_resource type="Texture2D" uid="uid://dxfn65eoeg5ln" path="res://assets/Treasure Hunters/Palm Tree Island/Sprites/Front Palm Trees/Front Palm Tree Top 04.png" id="4_yimg2"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qr5sa"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_2tbdh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_nws0m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_50cxo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_yimg2")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" unique_id=1718508450]
+position = Vector2(7, -8)
+sprite_frames = SubResource("SpriteFrames_qr5sa")
+autoplay = "default"
+frame_progress = 0.75567675
