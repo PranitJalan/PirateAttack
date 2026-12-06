@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://86go00hsloy"]
+
+[ext_resource type="Texture2D" uid="uid://cmxv4ts5rbqh3" path="res://assets/Treasure Hunters/The Crusty Crew/Sprites/Crabby/01-Idle/Idle 02.png" id="1_gmyah"]
+[ext_resource type="Texture2D" uid="uid://dwb6pyj5a5n1w" path="res://assets/Treasure Hunters/The Crusty Crew/Sprites/Crabby/01-Idle/Idle 03.png" id="2_cabm5"]
+[ext_resource type="Texture2D" uid="uid://bug87tkyeg4wu" path="res://assets/Treasure Hunters/The Crusty Crew/Sprites/Crabby/01-Idle/Idle 04.png" id="3_i3pe7"]
+[ext_resource type="Texture2D" uid="uid://drypsip1hr7cy" path="res://assets/Treasure Hunters/The Crusty Crew/Sprites/Crabby/01-Idle/Idle 05.png" id="4_3ht0n"]
+[ext_resource type="Texture2D" uid="uid://8v3mp58cptxl" path="res://assets/Treasure Hunters/The Crusty Crew/Sprites/Crabby/01-Idle/Idle 06.png" id="5_ohasv"]
+[ext_resource type="Texture2D" uid="uid://bonpwwsrj3fe1" path="res://assets/Treasure Hunters/The Crusty Crew/Sprites/Crabby/01-Idle/Idle 07.png" id="6_xkaa1"]
+[ext_resource type="Texture2D" uid="uid://ddnjchbbqbwy3" path="res://assets/Treasure Hunters/The Crusty Crew/Sprites/Crabby/01-Idle/Idle 08.png" id="7_5a2q8"]
+[ext_resource type="Texture2D" uid="uid://dccllg3s5c25t" path="res://assets/Treasure Hunters/The Crusty Crew/Sprites/Crabby/01-Idle/Idle 09.png" id="8_ixvkc"]
+
+[sub_resource type="GDScript" id="GDScript_afmmk"]
+script/source = "extends CharacterBody2D
+
+@export var friction := 200
+@export var acceleration := 100
+@export var gravity := 300
+@export var jump_strength := 200
+@export var max_speed := 600
+
+var direction := 1
+var jump := false
+
+func _physics_process(delta: float) -> void:
+	get_input()
+	set_movement(delta)
+	move_and_slide()
+
+
+func get_input():
+	direction = Input.get_axis(\"left\", \"right\")
+	if Input.is_action_just_pressed(\"jump\"):
+		jump = true
+
+func set_movement(delta):
+	if direction:
+		velocity.x = move_toward(velocity.x, max_speed*direction, acceleration*delta)
+	else:
+		velocity.x = move_toward(velocity.x, 0, friction*delta)
+	if not is_on_floor():
+		velocity.y += gravity*delta
+	elif jump:
+		velocity.y -= jump_strength
+	jump = false
+"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qr5sa"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_gmyah")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_cabm5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_i3pe7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_3ht0n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ohasv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_xkaa1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_5a2q8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ixvkc")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1644109289]
+script = SubResource("GDScript_afmmk")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1750468772]
+sprite_frames = SubResource("SpriteFrames_qr5sa")
+frame_progress = 0.13519719
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=522283506]
