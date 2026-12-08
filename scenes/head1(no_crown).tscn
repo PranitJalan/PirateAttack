@@ -28,6 +28,7 @@ func _process(delta: float) -> void:
 				await get_tree().process_frame
 			var projectilee = projectile.instantiate()
 			projectilee.global_position = Vector2(-3, 5)
+			projectilee.parent = self
 			add_child(projectilee)
 "
 

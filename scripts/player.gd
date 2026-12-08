@@ -5,10 +5,16 @@ extends CharacterBody2D
 @export var gravity := 300
 @export var jump_strength := 200
 @export var max_speed := 600
+@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
 var direction := 1
 var jump := false
+func _ready() -> void:
+	animated_sprite_2d.animation_finished.connect(default)
 
+
+func default():
+	animated_sprite_2d.play("default")
 func _physics_process(delta: float) -> void:
 	get_input()
 	set_movement(delta)
