@@ -10,6 +10,9 @@
 [ext_resource type="Texture2D" uid="uid://dj5ysnnsn7rmi" path="res://assets/Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/06-Hit/Hit 02.png" id="8_d2wvv"]
 [ext_resource type="Texture2D" uid="uid://dbqp2jtitsm58" path="res://assets/Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/06-Hit/Hit 03.png" id="9_3v2ag"]
 [ext_resource type="Texture2D" uid="uid://c2ovw6mjlu12y" path="res://assets/Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/06-Hit/Hit 04.png" id="10_jej6c"]
+[ext_resource type="Texture2D" uid="uid://bwkui0c5y4mnd" path="res://assets/Treasure Hunters/Wood and Paper UI/Sprites/Life Bars/Big Bars/4.png" id="11_jej6c"]
+[ext_resource type="Texture2D" uid="uid://7lkcu0v0hpyk" path="res://assets/Treasure Hunters/Wood and Paper UI/Sprites/Life Bars/Big Bars/1.png" id="12_f1ej7"]
+[ext_resource type="Texture2D" uid="uid://m3gme2oxdcxp" path="res://assets/Treasure Hunters/Wood and Paper UI/Sprites/Life Bars/Big Bars/3.png" id="13_oprun"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qifjx"]
 size = Vector2(16, 22)
@@ -54,6 +57,15 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="Gradient" id="Gradient_i4ail"]
+offsets = PackedFloat32Array(0.72077924)
+colors = PackedColorArray(0.9411802, 0, 0.20218208, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_60mlk"]
+gradient = SubResource("Gradient_i4ail")
+width = 130
+height = 5
+
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1586890247 groups=["player"]]
 script = ExtResource("1_3vyb7")
 
@@ -65,5 +77,44 @@ shape = SubResource("RectangleShape2D_qifjx")
 sprite_frames = SubResource("SpriteFrames_6vs76")
 autoplay = "default"
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=823368804]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1686822704]
+follow_viewport_enabled = true
+
+[node name="4" type="TextureRect" parent="CanvasLayer" unique_id=266170235]
+offset_left = 296.00003
+offset_top = -3.0000007
+offset_right = 326.00003
+offset_bottom = 24.399998
+scale = Vector2(5, 5)
+texture = ExtResource("11_jej6c")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1919097093]
+offset_left = 28.0
+offset_top = -6.0
+offset_right = 162.0
+offset_bottom = 135.0
+texture = ExtResource("12_f1ej7")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer" unique_id=1331304176]
+offset_left = 161.0
+offset_top = -3.0
+offset_right = 296.0
+offset_bottom = 136.0
+texture = ExtResource("13_oprun")
+stretch_mode = 4
+
+[node name="1" type="TextureProgressBar" parent="CanvasLayer" unique_id=1053974426]
+offset_left = 98.99999
+offset_top = 56.0
+offset_right = 228.23077
+offset_bottom = 120.0
+scale = Vector2(2.4374998, 1.9999981)
+value = 100.0
+texture_progress = SubResource("GradientTexture2D_60mlk")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1776056655]
 zoom = Vector2(2.5, 2.5)

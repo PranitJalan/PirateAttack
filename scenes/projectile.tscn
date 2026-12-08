@@ -19,6 +19,7 @@ func _on_body_entered(body: Node2D) -> void:
 	if parent != body:
 		if body.is_in_group(\"player\"):
 			body.animated_sprite_2d.play(\"hit\")
+			body.health -= 20
 			queue_free()
 "
 

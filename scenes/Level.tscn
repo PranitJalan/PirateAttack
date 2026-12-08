@@ -261,3 +261,8 @@ tile_set = SubResource("TileSet_afmmk")
 
 [node name="CharacterBody2D" parent="." unique_id=1586890247 instance=ExtResource("2_k5jlv")]
 position = Vector2(180, -339)
+
+[node name="CanvasLayer" parent="CharacterBody2D" index="2" unique_id=1686822704]
+follow_viewport_enabled = false
+
+[editable path="CharacterBody2D"]

@@ -1,4 +1,5 @@
 extends CharacterBody2D
+@onready var _1: TextureProgressBar = $"CanvasLayer/1"
 
 @export var friction := 200
 @export var acceleration := 100
@@ -6,12 +7,12 @@ extends CharacterBody2D
 @export var jump_strength := 200
 @export var max_speed := 600
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
-
+var health := 100
 var direction := 1
 var jump := false
 func _ready() -> void:
 	animated_sprite_2d.animation_finished.connect(default)
-
+	_1.max_value = health
 
 func default():
 	animated_sprite_2d.play("default")
@@ -19,6 +20,7 @@ func _physics_process(delta: float) -> void:
 	get_input()
 	set_movement(delta)
 	move_and_slide()
+	_1.value = health
 
 
 func get_input():
