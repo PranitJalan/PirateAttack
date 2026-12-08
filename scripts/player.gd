@@ -15,12 +15,19 @@ func _ready() -> void:
 	_1.max_value = health
 
 func default():
-	animated_sprite_2d.play("default")
+	if health < 1:
+		die()
+	else:
+		animated_sprite_2d.play("default")
 func _physics_process(delta: float) -> void:
 	get_input()
 	set_movement(delta)
 	move_and_slide()
 	_1.value = health
+
+func die():
+	animated_sprite_2d.play("die")
+	queue_free()
 
 
 func get_input():
