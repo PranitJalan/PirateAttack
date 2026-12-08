@@ -13,7 +13,7 @@ extends Resource
 @export var network : Array[Array]= [[]]
 # network - network[layer][node]
 
-func _init(network_layers : Array[int]):
+func _init(network_layers : Array[int] = [12, 48, 32, 4]):
 	layers = network_layers
 	number_of_layers = len(network_layers)
 	

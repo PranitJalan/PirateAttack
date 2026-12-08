@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://b3e5o6gdvijtc" path="res://scenes/player.tscn" id="2_k5jlv"]
 [ext_resource type="Texture2D" uid="uid://chejindscu3o5" path="res://assets/Treasure Hunters/Palm Tree Island/Sprites/Front Palm Trees/Front Palm Bottom and Grass (32x32).png" id="2_kl8ac"]
 [ext_resource type="PackedScene" uid="uid://sgrx3rukoila" path="res://scenes/plan tree.tscn" id="3_qifjx"]
+[ext_resource type="PackedScene" uid="uid://bfb2jnsyaajd0" path="res://scenes/head1(no_crown).tscn" id="4_qifjx"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_t7iv1"]
 texture = ExtResource("1_uhqny")
@@ -241,6 +242,7 @@ texture = ExtResource("2_kl8ac")
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_4qegb"]
 scenes/1/scene = ExtResource("3_qifjx")
+scenes/2/scene = ExtResource("4_qifjx")
 
 [sub_resource type="TileSet" id="TileSet_afmmk"]
 sources/0 = SubResource("TileSetAtlasSource_dke22")
@@ -254,7 +256,7 @@ tile_set = SubResource("TileSet_qr5sa")
 
 [node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=688049193]
 position = Vector2(0, 257)
-tile_map_data = PackedByteArray("AAAFAO//AAABAAAAAAAEAO//AAAAAAAAAAAEAO7/DQAAAAAAAQA=")
+tile_map_data = PackedByteArray("AAAFAO//AAABAAAAAAAEAO//AAAAAAAAAAAEAO7/DQAAAAAAAQAKAOv/DQAAAAAAAgAKAOz/DQAAAAAAAgAKAO3/DQAAAAAAAgAKAO7/DQAAAAAAAgAKAO//DQAAAAAAAgA=")
 tile_set = SubResource("TileSet_afmmk")
 
 [node name="CharacterBody2D" parent="." unique_id=1586890247 instance=ExtResource("2_k5jlv")]

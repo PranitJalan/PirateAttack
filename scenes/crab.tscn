@@ -17,9 +17,16 @@ script/source = "extends CharacterBody2D
 @export var gravity := 300
 @export var jump_strength := 200
 @export var max_speed := 600
-
+@export var max_fall := 1000
+var brain = neuralBrain.new([12, 48, 32, 4])
+@onready var raycast: Node2D = $raycast
+var raycasts
 var direction := 1
 var jump := false
+func _ready() -> void:
+	raycasts = raycast.get_children()
+
+
 
 func _physics_process(delta: float) -> void:
 	get_input()
@@ -28,10 +35,17 @@ func _physics_process(delta: float) -> void:
 
 
 func get_input():
-	direction = Input.get_axis(\"left\", \"right\")
-	if Input.is_action_just_pressed(\"jump\"):
-		jump = true
-
+	var readings
+	for ray : RayCast2D in raycasts:
+		if ray.is_colliding():
+			var hitting = ray.get_collision_point()
+			var max_in = ray.target_position.length()
+			var diatcne = ray.global_position.distance_to(hitting)
+			readings.append(diatcne/max_in)
+		else:
+			readings.append(1.0)
+	readings.append(velocity.x/max_speed)
+	readings.append(velocity.y/max_fall)
 func set_movement(delta):
 	if direction:
 		velocity.x = move_toward(velocity.x, max_speed*direction, acceleration*delta)
@@ -41,6 +55,7 @@ func set_movement(delta):
 		velocity.y += gravity*delta
 	elif jump:
 		velocity.y -= jump_strength
+	velocity.y = clampf(velocity.y, -max_fall, max_fall)
 	jump = false
 "
 
@@ -84,3 +99,28 @@ sprite_frames = SubResource("SpriteFrames_qr5sa")
 frame_progress = 0.13519719
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=522283506]
+
+[node name="raycast" type="Node2D" parent="." unique_id=583281625]
+
+[node name="RayCast2D" type="RayCast2D" parent="raycast" unique_id=2032503025]
+target_position = Vector2(-50, 0)
+
+[node name="RayCast2D2" type="RayCast2D" parent="raycast" unique_id=1764691995]
+
+[node name="RayCast2D3" type="RayCast2D" parent="raycast" unique_id=480385093]
+target_position = Vector2(0, -50)
+
+[node name="RayCast2D4" type="RayCast2D" parent="raycast" unique_id=2031950157]
+target_position = Vector2(50, 50)
+
+[node name="RayCast2D5" type="RayCast2D" parent="raycast" unique_id=661433959]
+target_position = Vector2(-50, 50)
+
+[node name="RayCast2D6" type="RayCast2D" parent="raycast" unique_id=943838165]
+target_position = Vector2(50, -50)
+
+[node name="RayCast2D7" type="RayCast2D" parent="raycast" unique_id=248128004]
+target_position = Vector2(-50, -50)
+
+[node name="RayCast2D8" type="RayCast2D" parent="raycast" unique_id=705511389]
+target_position = Vector2(50, 0)

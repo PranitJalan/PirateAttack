@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://dmalj0qnefwum"]
+
+[ext_resource type="Texture2D" uid="uid://gsriftluhdi8" path="res://assets/Treasure Hunters/Shooter Traps/Sprites/Totems/Wood Spike/Idle/1.png" id="1_c8fcr"]
+
+[sub_resource type="GDScript" id="GDScript_kdme4"]
+script/source = "extends Area2D
+@onready var timer: Timer = $Timer
+
+func _process(delta: float) -> void:
+	position.x -= 100*delta
+
+
+
+
+
+func _on_body_entered(body: Node2D) -> void:
+	if timer.is_stopped():
+		queue_free()
+"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_iepgu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_c8fcr")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c8fcr"]
+size = Vector2(8, 4)
+
+[node name="Area2D" type="Area2D" unique_id=1185917118]
+script = SubResource("GDScript_kdme4")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1214790111]
+sprite_frames = SubResource("SpriteFrames_iepgu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2015306566]
+shape = SubResource("RectangleShape2D_c8fcr")
+
+[node name="Timer" type="Timer" parent="." unique_id=2062530729]
+one_shot = true
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -33,14 +33,14 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1586890247]
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1586890247 groups=["player"]]
 script = ExtResource("1_3vyb7")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1676304314]
 position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_qifjx")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=497759128]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=497759128 groups=["player"]]
 sprite_frames = SubResource("SpriteFrames_6vs76")
 frame_progress = 0.44944277
 
