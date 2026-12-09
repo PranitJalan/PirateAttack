@@ -1,5 +1,6 @@
 extends CharacterBody2D
 @onready var _1: TextureProgressBar = $"CanvasLayer/1"
+@onready var animated_sprite_2d_2: AnimatedSprite2D = $AnimatedSprite2D2
 
 @export var friction := 200
 @export var acceleration := 100
@@ -17,7 +18,7 @@ var jumped = false
 var is_jumping = false
 func _ready() -> void:
 	_1.max_value = health
-
+	animated_sprite_2d_2.visible = false
 func _physics_process(delta: float) -> void:
 	if not dead:
 		get_input()
@@ -63,6 +64,8 @@ func die():
 	dead = true
 	velocity = Vector2.ZERO
 	animated_sprite_2d.play("die")
+	animated_sprite_2d_2.visible= true
+	animated_sprite_2d_2.play("default")
 	await animated_sprite_2d.animation_finished
 	get_tree().reload_current_scene()
 

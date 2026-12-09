@@ -27,6 +27,11 @@
 [ext_resource type="Texture2D" uid="uid://ouj6der8cuw5" path="res://assets/Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/02-Run/Run 04.png" id="18_ujl30"]
 [ext_resource type="Texture2D" uid="uid://bftdwf406fe5c" path="res://assets/Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/02-Run/Run 05.png" id="19_31cv2"]
 [ext_resource type="Texture2D" uid="uid://bove3f4b3fsmp" path="res://assets/Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/02-Run/Run 06.png" id="20_pf23h"]
+[ext_resource type="Texture2D" uid="uid://m7cwfshnvwyv" path="res://assets/Treasure Hunters/Captain Clown Nose/Sprites/Dialogue/Dead/Dead In 01.png" id="28_gl8cc"]
+[ext_resource type="Texture2D" uid="uid://dkffsw43enavd" path="res://assets/Treasure Hunters/Captain Clown Nose/Sprites/Dialogue/Dead/Dead In 02.png" id="29_487ah"]
+[ext_resource type="Texture2D" uid="uid://d2q8jcw4xybyl" path="res://assets/Treasure Hunters/Captain Clown Nose/Sprites/Dialogue/Dead/Dead In 03.png" id="30_md1ol"]
+[ext_resource type="Texture2D" uid="uid://b0ckt5xysbfv1" path="res://assets/Treasure Hunters/Captain Clown Nose/Sprites/Dialogue/Dead/Dead Out 01.png" id="31_bj30b"]
+[ext_resource type="Texture2D" uid="uid://cxlcfgjs00xgn" path="res://assets/Treasure Hunters/Captain Clown Nose/Sprites/Dialogue/Dead/Dead Out 02.png" id="32_jc3p3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qifjx"]
 size = Vector2(16, 22)
@@ -147,8 +152,31 @@ colors = PackedColorArray(0.8627451, 0.28627452, 0.28627452, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_60mlk"]
 gradient = SubResource("Gradient_i4ail")
-width = 130
+width = 133
 height = 5
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qr5sa"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("28_gl8cc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_487ah")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_md1ol")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_bj30b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_jc3p3")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1586890247 groups=["player"]]
 script = ExtResource("1_3vyb7")
@@ -159,7 +187,7 @@ shape = SubResource("RectangleShape2D_qifjx")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=497759128 groups=["player"]]
 sprite_frames = SubResource("SpriteFrames_6vs76")
-animation = &"jump"
+animation = &"air"
 autoplay = "default"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1686822704]
@@ -193,13 +221,18 @@ texture = ExtResource("13_oprun")
 stretch_mode = 4
 
 [node name="1" type="TextureProgressBar" parent="CanvasLayer" unique_id=1053974426]
-offset_left = 98.99999
-offset_top = 56.0
-offset_right = 228.23077
-offset_bottom = 120.0
+offset_left = 94.999985
+offset_top = 55.0
+offset_right = 226.99998
+offset_bottom = 119.0
 scale = Vector2(2.4374998, 1.9999981)
 value = 100.0
 texture_progress = SubResource("GradientTexture2D_60mlk")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1776056655]
 zoom = Vector2(2.5, 2.5)
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=297792931]
+position = Vector2(14, -17)
+sprite_frames = SubResource("SpriteFrames_qr5sa")
+frame_progress = 0.46295887
