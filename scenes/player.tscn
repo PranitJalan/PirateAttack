@@ -17,6 +17,12 @@
 [ext_resource type="Texture2D" uid="uid://bwkui0c5y4mnd" path="res://assets/Treasure Hunters/Wood and Paper UI/Sprites/Life Bars/Big Bars/4.png" id="11_jej6c"]
 [ext_resource type="Texture2D" uid="uid://7lkcu0v0hpyk" path="res://assets/Treasure Hunters/Wood and Paper UI/Sprites/Life Bars/Big Bars/1.png" id="12_f1ej7"]
 [ext_resource type="Texture2D" uid="uid://m3gme2oxdcxp" path="res://assets/Treasure Hunters/Wood and Paper UI/Sprites/Life Bars/Big Bars/3.png" id="13_oprun"]
+[ext_resource type="Texture2D" uid="uid://do31f8p60j0d5" path="res://assets/Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/02-Run/Run 01.png" id="15_4ni07"]
+[ext_resource type="Texture2D" uid="uid://chtx36jjicbjy" path="res://assets/Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/02-Run/Run 02.png" id="16_l71n6"]
+[ext_resource type="Texture2D" uid="uid://d1dkfmtpe2qrq" path="res://assets/Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/02-Run/Run 03.png" id="17_ke2ow"]
+[ext_resource type="Texture2D" uid="uid://ouj6der8cuw5" path="res://assets/Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/02-Run/Run 04.png" id="18_ujl30"]
+[ext_resource type="Texture2D" uid="uid://bftdwf406fe5c" path="res://assets/Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/02-Run/Run 05.png" id="19_31cv2"]
+[ext_resource type="Texture2D" uid="uid://bove3f4b3fsmp" path="res://assets/Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/02-Run/Run 06.png" id="20_pf23h"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qifjx"]
 size = Vector2(16, 22)
@@ -76,6 +82,29 @@ animations = [{
 "loop": 0,
 "name": &"hit",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_4ni07")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_l71n6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_ke2ow")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_ujl30")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_31cv2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_pf23h")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
 }]
 
 [sub_resource type="Gradient" id="Gradient_i4ail"]
@@ -96,8 +125,9 @@ shape = SubResource("RectangleShape2D_qifjx")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=497759128 groups=["player"]]
 sprite_frames = SubResource("SpriteFrames_6vs76")
-animation = &"die"
+animation = &"walk"
 autoplay = "default"
+frame_progress = 0.1858035
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1686822704]
 follow_viewport_enabled = true

@@ -10,24 +10,45 @@ extends CharacterBody2D
 var health := 100
 var direction := 1
 var jump := false
+var dead = false
+var hurt = false
+var is_busy = false
+
 func _ready() -> void:
-	animated_sprite_2d.animation_finished.connect(default)
 	_1.max_value = health
 
-func default():
-	if health < 1:
-		die()
-	else:
-		animated_sprite_2d.play("default")
 func _physics_process(delta: float) -> void:
-	get_input()
-	set_movement(delta)
-	move_and_slide()
-	_1.value = health
+	if not dead:
+		get_input()
+		set_movement(delta)
+		move_and_slide()
+		_1.value = health
+		if health < 1:
+			dead = true
+		animate()
+
+
+func animate():
+	if not is_busy:
+		if direction:
+			animated_sprite_2d.play("walk")
+		else:
+			animated_sprite_2d.play("default")
+		if hurt:
+			animated_sprite_2d.play("hit")
+			hurt = false
+			is_busy = true
+			await animated_sprite_2d.animation_finished
+			is_busy = false
+			return
+	if dead:
+		animated_sprite_2d.play("die")
+
 
 func die():
 	animated_sprite_2d.play("die")
-	queue_free()
+	await animated_sprite_2d.animation_finished
+	get_tree().reload_current_scene()
 
 
 func get_input():
