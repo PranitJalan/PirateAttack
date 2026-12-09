@@ -13,7 +13,8 @@ var jump := false
 var dead = false
 var hurt = false
 var is_busy = false
-
+var jumped = false
+var is_jumping = false
 func _ready() -> void:
 	_1.max_value = health
 
@@ -30,11 +31,25 @@ func _physics_process(delta: float) -> void:
 
 
 func animate():
-	if not is_busy:
+	if direction > 0:
+		animated_sprite_2d.flip_h = false
+	elif direction < 0:
+		animated_sprite_2d.flip_h = true
+	if not is_busy and not is_jumping:
 		if direction:
 			animated_sprite_2d.play("walk")
 		else:
 			animated_sprite_2d.play("default")
+		if velocity.y > 0:
+			animated_sprite_2d.play("fall")
+		elif velocity.y < 0:
+			animated_sprite_2d.play("air")
+		if jumped:
+			animated_sprite_2d.play("jump")
+			jumped = false
+			is_jumping = true
+			await animated_sprite_2d.animation_finished
+			is_jumping = false
 	if hurt:
 		animated_sprite_2d.play("hit")
 		is_busy = true
@@ -66,4 +81,5 @@ func set_movement(delta):
 		velocity.y += gravity*delta
 	elif jump:
 		velocity.y -= jump_strength
+		jumped = true
 	jump = false

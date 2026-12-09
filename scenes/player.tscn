@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b3e5o6gdvijtc"]
 
 [ext_resource type="Script" uid="uid://bm2vsywcdvuy0" path="res://scripts/player.gd" id="1_3vyb7"]
+[ext_resource type="Texture2D" uid="uid://duqvm5csggmqe" path="res://assets/Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/03-Jump/Jump 03.png" id="2_31cv2"]
 [ext_resource type="Texture2D" uid="uid://ck7erpwmlu0k2" path="res://assets/Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/01-Idle/Idle 01.png" id="2_tuyoq"]
 [ext_resource type="Texture2D" uid="uid://dd86svng7lqmh" path="res://assets/Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/01-Idle/Idle 02.png" id="3_fjrip"]
 [ext_resource type="Texture2D" uid="uid://dcflqt8gu041v" path="res://assets/Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/01-Idle/Idle 03.png" id="4_smehm"]
@@ -15,11 +16,14 @@
 [ext_resource type="Texture2D" uid="uid://c3oi6f3g48ed7" path="res://assets/Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/07-Dead Hit/Dead Hit 04.png" id="10_60mlk"]
 [ext_resource type="Texture2D" uid="uid://c2ovw6mjlu12y" path="res://assets/Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/06-Hit/Hit 04.png" id="10_jej6c"]
 [ext_resource type="Texture2D" uid="uid://bwkui0c5y4mnd" path="res://assets/Treasure Hunters/Wood and Paper UI/Sprites/Life Bars/Big Bars/4.png" id="11_jej6c"]
+[ext_resource type="Texture2D" uid="uid://b3svu2gdd216" path="res://assets/Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/04-Fall/Fall 01.png" id="11_l71n6"]
 [ext_resource type="Texture2D" uid="uid://7lkcu0v0hpyk" path="res://assets/Treasure Hunters/Wood and Paper UI/Sprites/Life Bars/Big Bars/1.png" id="12_f1ej7"]
 [ext_resource type="Texture2D" uid="uid://m3gme2oxdcxp" path="res://assets/Treasure Hunters/Wood and Paper UI/Sprites/Life Bars/Big Bars/3.png" id="13_oprun"]
 [ext_resource type="Texture2D" uid="uid://do31f8p60j0d5" path="res://assets/Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/02-Run/Run 01.png" id="15_4ni07"]
 [ext_resource type="Texture2D" uid="uid://chtx36jjicbjy" path="res://assets/Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/02-Run/Run 02.png" id="16_l71n6"]
 [ext_resource type="Texture2D" uid="uid://d1dkfmtpe2qrq" path="res://assets/Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/02-Run/Run 03.png" id="17_ke2ow"]
+[ext_resource type="Texture2D" uid="uid://c6w47ux8232kw" path="res://assets/Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/03-Jump/Jump 01.png" id="17_pf23h"]
+[ext_resource type="Texture2D" uid="uid://b14u1o60h34fx" path="res://assets/Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/03-Jump/Jump 02.png" id="18_dt7fs"]
 [ext_resource type="Texture2D" uid="uid://ouj6der8cuw5" path="res://assets/Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/02-Run/Run 04.png" id="18_ujl30"]
 [ext_resource type="Texture2D" uid="uid://bftdwf406fe5c" path="res://assets/Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/02-Run/Run 05.png" id="19_31cv2"]
 [ext_resource type="Texture2D" uid="uid://bove3f4b3fsmp" path="res://assets/Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/02-Run/Run 06.png" id="20_pf23h"]
@@ -29,6 +33,14 @@ size = Vector2(16, 22)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_6vs76"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_31cv2")
+}],
+"loop": 1,
+"name": &"air",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("2_tuyoq")
@@ -68,6 +80,14 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("11_l71n6")
+}],
+"loop": 1,
+"name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("7_y4r1p")
 }, {
 "duration": 1.0,
@@ -81,6 +101,20 @@ animations = [{
 }],
 "loop": 0,
 "name": &"hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("17_pf23h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_dt7fs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_31cv2")
+}],
+"loop": 1,
+"name": &"jump",
 "speed": 5.0
 }, {
 "frames": [{
@@ -125,9 +159,8 @@ shape = SubResource("RectangleShape2D_qifjx")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=497759128 groups=["player"]]
 sprite_frames = SubResource("SpriteFrames_6vs76")
-animation = &"walk"
+animation = &"air"
 autoplay = "default"
-frame_progress = 0.1858035
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1686822704]
 follow_viewport_enabled = true
