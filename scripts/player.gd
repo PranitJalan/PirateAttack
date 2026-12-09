@@ -24,8 +24,9 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		_1.value = health
 		if health < 1:
-			dead = true
-		animate()
+			die()
+		else:
+			animate()
 
 
 func animate():
@@ -34,18 +35,18 @@ func animate():
 			animated_sprite_2d.play("walk")
 		else:
 			animated_sprite_2d.play("default")
-		if hurt:
-			animated_sprite_2d.play("hit")
-			hurt = false
-			is_busy = true
-			await animated_sprite_2d.animation_finished
-			is_busy = false
-			return
-	if dead:
-		animated_sprite_2d.play("die")
+	if hurt:
+		animated_sprite_2d.play("hit")
+		is_busy = true
+		hurt = false
+		await animated_sprite_2d.animation_finished
+		is_busy = false
+
 
 
 func die():
+	dead = true
+	velocity = Vector2.ZERO
 	animated_sprite_2d.play("die")
 	await animated_sprite_2d.animation_finished
 	get_tree().reload_current_scene()
