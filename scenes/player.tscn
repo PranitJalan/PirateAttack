@@ -113,9 +113,9 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("2_31cv2")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"jump",
-"speed": 5.0
+"speed": 6.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -159,7 +159,7 @@ shape = SubResource("RectangleShape2D_qifjx")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=497759128 groups=["player"]]
 sprite_frames = SubResource("SpriteFrames_6vs76")
-animation = &"air"
+animation = &"jump"
 autoplay = "default"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1686822704]
