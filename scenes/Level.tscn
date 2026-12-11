@@ -6,6 +6,15 @@
 [ext_resource type="PackedScene" uid="uid://sgrx3rukoila" path="res://scenes/plan tree.tscn" id="3_qifjx"]
 [ext_resource type="PackedScene" uid="uid://bfb2jnsyaajd0" path="res://scenes/head1(no_crown).tscn" id="4_qifjx"]
 
+[sub_resource type="GDScript" id="GDScript_wclhv"]
+script/source = "extends Node2D
+
+
+func _process(delta: float) -> void:
+	if Input.is_action_just_pressed(\"stop\"):
+		Engine.time_scale = 0.05
+"
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_t7iv1"]
 texture = ExtResource("1_uhqny")
 0:0/0 = 0
@@ -249,6 +258,7 @@ sources/0 = SubResource("TileSetAtlasSource_dke22")
 sources/13 = SubResource("TileSetScenesCollectionSource_4qegb")
 
 [node name="Node2D" type="Node2D" unique_id=1962237959]
+script = SubResource("GDScript_wclhv")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=643564449]
 tile_map_data = PackedByteArray("AAAAAAAAAAACAAAAAAABAAAAAAACAAAAAAACAAAAAAACAAAAAAADAAAAAAACAAAAAAAEAAAAAAACAAAAAAAFAAAAAAACAAAAAAAGAAAAAAACAAAAAAAHAAAAAAACAAAAAAAIAAAAAAACAAAAAAAJAAAAAAACAAAAAAAKAAAAAAACAAAAAAALAAAAAAACAAAAAAAMAAAAAAACAAAAAAANAAAAAAACAAAAAAAOAAAAAAACAAAAAAAPAAAAAAACAAAAAAAQAAAAAAACAAAAAAARAAAAAAACAAAAAAASAAAAAAACAAAAAAATAAAAAAACAAAAAAAUAAAAAAACAAAAAAAVAAAAAAACAAAAAAAWAAAAAAACAAAAAAAXAAAAAAACAAAAAAAYAAAAAAACAAAAAAAZAAAAAAACAAAAAAAaAAAAAAACAAAAAAAbAAAAAAACAAAAAAAcAAAAAAACAAAAAAAdAAAAAAACAAAAAAAeAAAAAAACAAAAAAAfAAAAAAACAAAAAAAgAAAAAAACAAAAAAA=")
