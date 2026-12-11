@@ -257,6 +257,18 @@ texture = ExtResource("1_uhqny")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_t7iv1")
 
+[sub_resource type="GDScript" id="GDScript_afmmk"]
+script/source = "extends Area2D
+
+
+
+func _on_body_entered(body: Node2D) -> void:
+	if body.is_in_group(\"player\"):
+		body.die()
+"
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_qr5sa"]
+
 [node name="Node2D" type="Node2D" unique_id=1962237959]
 script = SubResource("GDScript_wclhv")
 
@@ -275,5 +287,14 @@ position = Vector2(180, -339)
 
 [node name="CanvasLayer" parent="CharacterBody2D" index="2" unique_id=1686822704]
 follow_viewport_enabled = false
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1410859724]
+position = Vector2(-1, 257)
+script = SubResource("GDScript_afmmk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2010494018]
+shape = SubResource("WorldBoundaryShape2D_qr5sa")
+
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
 
 [editable path="CharacterBody2D"]
